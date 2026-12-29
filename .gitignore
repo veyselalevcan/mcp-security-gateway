@@ -1,0 +1,6 @@
+.venv/
+.pytest_cache/
+.hypothesis/
+*.jsonl
+__pycache__/
+/demo/

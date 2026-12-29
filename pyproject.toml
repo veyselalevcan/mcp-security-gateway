@@ -1,0 +1,32 @@
+[project]
+name = "mcp-gateway"
+version = "0.1.0"
+description = "Security gateway between AI agents and MCP servers, with a small MCP server built without the SDK"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Veysel Alevcan" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.14.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["mcp_server", "mcp_gateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools", "tests", "evaluation"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.0",
+    "jsonschema>=4.26.0",
+    "pytest>=9.2.0",
+]
