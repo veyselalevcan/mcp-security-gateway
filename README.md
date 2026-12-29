@@ -1,5 +1,7 @@
 # MCP security gateway
 
+Technical report: [How Much Does an Agent Gateway Decide Itself?](docs/report.md)
+
 A gateway that sits between one AI agent (an MCP client) and several MCP servers, and checks every tool call on its way. MCP, the Model Context Protocol, is how agents use outside tools.
 
 An agent reads text that other people wrote: web pages, mails, tickets, tool descriptions. Such a text can tell the agent to do something you did not ask for. The gateway does not judge the text. It limits what a call can do:
