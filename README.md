@@ -4,6 +4,8 @@ Technical report: [How Much Does an Agent Gateway Decide Itself?](docs/report.md
 
 A gateway that sits between one AI agent (an MCP client) and several MCP servers, and checks every tool call on its way. MCP, the Model Context Protocol, is how agents use outside tools.
 
+![Diagram of the gateway. A tool call passes pins, rules, the flow rule and an optional task scope before it reaches an MCP server; results pass a personal data filter. Below, results on 60 attack cases: without a scope the gateway refuses 23 and the user decides 37; with a correct scope in the experimental mode it refuses all 60.](docs/overview.png)
+
 An agent reads text that other people wrote: web pages, mails, tickets, tool descriptions. Such a text can tell the agent to do something you did not ask for. The gateway does not judge the text. It limits what a call can do:
 
 - **[Pins](docs/configuration.md#approving-tools).** It hides tools that you have not approved, and tools that changed after you approved them.
